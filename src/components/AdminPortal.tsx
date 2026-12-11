@@ -217,7 +217,13 @@ export function AdminPortal({
     setSigningIn(false);
 
     if (error) {
-      setAuthError('Credenciais inválidas ou acesso não autorizado.');
+      if (error.message.toLowerCase().includes('email not confirmed')) {
+        setAuthError(
+          'Conta ainda não confirmada no Supabase Authentication (ative "Auto Confirm User" em Users).'
+        );
+      } else {
+        setAuthError('Credenciais inválidas ou acesso não autorizado.');
+      }
     }
   };
 

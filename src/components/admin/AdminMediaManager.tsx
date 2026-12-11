@@ -293,20 +293,20 @@ export function AdminMediaManager({
           {filtered.map((asset) => (
             <div key={asset.id} className="bg-white rounded-xl border border-slate-200 overflow-hidden flex flex-col justify-between">
               <div>
-                <div className="aspect-video bg-slate-900 relative">
+                <div className="bg-slate-900 flex items-center justify-center min-h-[180px] max-h-[320px] p-2 overflow-hidden">
                   {asset.type === 'image' ? (
                     <img
                       src={asset.public_url}
                       alt={asset.title}
                       referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover"
+                      className="max-w-full max-h-[300px] w-auto h-auto object-contain"
                     />
                   ) : (
                     <video
                       src={asset.public_url}
                       controls
                       preload="metadata"
-                      className="w-full h-full object-cover"
+                      className="max-w-full max-h-[300px] w-auto h-auto object-contain"
                     />
                   )}
                 </div>

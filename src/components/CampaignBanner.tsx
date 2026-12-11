@@ -67,21 +67,25 @@ export function CampaignBanner({
               }`}
             >
               {safeMediaUrl && safeMediaUrl !== '#contactos' && (
-                <div className="lg:col-span-5 bg-[#040D1E] min-h-[200px] max-h-[280px] overflow-hidden">
+                <div
+                  className={`lg:col-span-6 flex items-center justify-center overflow-hidden p-3 sm:p-4 ${
+                    isDark ? 'bg-[#040D1E]' : 'bg-slate-900'
+                  }`}
+                >
                   {campaign.media_type === 'video' ? (
                     <video
                       src={safeMediaUrl}
                       controls
                       muted
                       playsInline
-                      className="w-full h-full object-cover"
+                      className="w-full h-auto max-h-[540px] object-contain rounded-lg"
                     />
                   ) : (
                     <img
                       src={safeMediaUrl}
                       alt={campaign.title}
                       referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover"
+                      className="w-full h-auto max-h-[540px] object-contain rounded-lg"
                     />
                   )}
                 </div>
@@ -89,7 +93,7 @@ export function CampaignBanner({
 
               <div
                 className={`${
-                  safeMediaUrl && safeMediaUrl !== '#contactos' ? 'lg:col-span-7' : 'lg:col-span-12'
+                  safeMediaUrl && safeMediaUrl !== '#contactos' ? 'lg:col-span-6' : 'lg:col-span-12'
                 } p-6 sm:p-8 flex flex-col justify-center`}
               >
                 <p className="text-xs font-semibold uppercase tracking-wider text-[#C89B3C]">

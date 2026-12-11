@@ -243,6 +243,27 @@ export function AdminCampaignManager({
           </div>
         </div>
 
+        {mediaUrl.trim() && (
+          <div className="rounded-lg border border-slate-200 bg-slate-900 p-3 flex items-center justify-center">
+            {mediaType === 'video' ? (
+              <video
+                src={mediaUrl}
+                controls
+                muted
+                playsInline
+                className="w-full h-auto max-h-72 object-contain rounded"
+              />
+            ) : (
+              <img
+                src={mediaUrl}
+                alt={title || 'Pré-visualização do banner'}
+                referrerPolicy="no-referrer"
+                className="w-full h-auto max-h-72 object-contain rounded"
+              />
+            )}
+          </div>
+        )}
+
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
           <div>
             <label className="block text-xs font-semibold text-[#06142E] mb-1">Data de início</label>
@@ -316,16 +337,19 @@ export function AdminCampaignManager({
                 className="bg-white rounded-xl border border-slate-200 p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-5"
               >
                 <div className="flex items-start gap-4">
-                  <div className="w-28 h-20 rounded-lg bg-slate-900 overflow-hidden shrink-0">
+                  <div className="w-36 h-24 rounded-lg bg-slate-900 flex items-center justify-center p-1 overflow-hidden shrink-0">
                     {c.media_type === 'image' ? (
                       <img
                         src={c.media_url}
                         alt={c.title}
                         referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover"
+                        className="max-w-full max-h-full w-auto h-auto object-contain"
                       />
                     ) : (
-                      <video src={c.media_url} className="w-full h-full object-cover" />
+                      <video
+                        src={c.media_url}
+                        className="max-w-full max-h-full w-auto h-auto object-contain"
+                      />
                     )}
                   </div>
                   <div className="space-y-1">

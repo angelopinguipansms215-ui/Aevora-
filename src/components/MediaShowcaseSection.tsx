@@ -77,20 +77,20 @@ export function MediaShowcaseSection({ assets }: MediaShowcaseSectionProps) {
               key={item.id}
               className="rounded-xl border border-slate-200 bg-slate-50 overflow-hidden flex flex-col"
             >
-              <div className="aspect-video bg-[#06142E] relative overflow-hidden">
+              <div className="bg-[#06142E] flex items-center justify-center overflow-hidden p-2">
                 {item.type === 'video' ? (
                   <video
                     src={item.public_url}
                     controls
                     playsInline
-                    className="w-full h-full object-cover"
+                    className="w-full h-auto max-h-[460px] object-contain rounded"
                   />
                 ) : (
                   <img
                     src={item.public_url}
                     alt={item.title}
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
+                    className="w-full h-auto max-h-[460px] object-contain rounded"
                   />
                 )}
               </div>
